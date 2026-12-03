@@ -17,6 +17,32 @@ This work sample demonstrates ownership of that whole problem: frame the decisio
 
 **[See the Power BI briefing](artifacts/report/dsny_20261118/executive_v2/NYC311_dsny_20261118_executive.pdf)** · **[Read the one-page recommendation](docs/decision-memo.md)** · **[Inspect the implementation](docs/architecture.md)**
 
+## Refresh the report from a clone
+
+On Windows with Power BI Desktop installed, open PowerShell in the repository
+root and run the [local setup script](powerbi/Prepare-LocalReport.ps1):
+
+```powershell
+.\powerbi\Prepare-LocalReport.ps1
+```
+
+The script finds this clone's bundled CSV exports, sets the absolute local path,
+and prints the prepared report path. Open **`powerbi\.local\NYC311.pbip`** in
+Power BI Desktop, then refresh and approve the local folder as **Private** if
+prompted. Keep the normal privacy controls enabled. Close the generated report
+before rerunning setup; preparation replaces that working copy's source files.
+
+The checked-in `powerbi\NYC311.pbip` contains a path placeholder. Opening it
+directly and refreshing can produce **"CSV mode requires an absolute local
+Windows drive path"**. Run setup and open the generated `.local` copy to resolve
+that error. Alternatively, set `pExportRoot` in **Manage Parameters** to the
+absolute path of your clone's `data\demo_exports` folder; keep `pMode=CSV` and
+`pReleaseId=dsny_20261118`. The query appends the release folder automatically.
+
+Refresh loads the included November 18, 2026 capture; it does not fetch current
+NYC requests or require GCP access. See [Power BI setup](docs/powerbi.md#prepare-and-open-the-reviewer-report)
+for other export locations and connection modes.
+
 ![Power BI executive briefing: review Queens Dirty Condition first, supported by aged backlog, complete cohort weeks, and ranked segments](artifacts/report/dsny_20261118/executive_v2/NYC311_dsny_20261118_executive_page-1.png)
 
 ## What this demonstrates for your team

@@ -1,6 +1,18 @@
+<#
+.SYNOPSIS
+Prepare a local Power BI report using the CSV exports included in this clone.
+.DESCRIPTION
+Defaults to data/demo_exports beside the powerbi source folder, regardless of
+where the command is run. Returns the prepared PBIP path under powerbi/.local.
+Close that working copy before rerunning; preparation replaces its source files.
+.EXAMPLE
+.\powerbi\Prepare-LocalReport.ps1
+.EXAMPLE
+.\powerbi\Prepare-LocalReport.ps1 -ExportRoot C:\Exports -ReleaseId dsny_20261118 -WorkingCopyName reviewer
+#>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory = $true)][string]$ExportRoot,
+    [string]$ExportRoot = (Join-Path $PSScriptRoot '..\data\demo_exports'),
     [ValidatePattern('^[a-z][a-z0-9_]{0,62}$')][string]$ReleaseId = 'dsny_20261118',
     [ValidatePattern('^$|^[a-z][a-z0-9_]{0,62}$')][string]$WorkingCopyName = '',
     [ValidateSet('CSV','BigQuery')][string]$Mode = 'CSV',
