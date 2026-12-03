@@ -96,8 +96,12 @@ project using the steps below.
 2. Run from the repository root:
 
    ```powershell
-   .\powerbi\Prepare-LocalReport.ps1 -ExportRoot .\data\demo_exports -ReleaseId dsny_20261118
+   .\powerbi\Prepare-LocalReport.ps1
    ```
+
+   With no arguments, the script finds this clone's `data/demo_exports` folder
+   and selects `dsny_20261118`. Override `-ExportRoot` and `-ReleaseId` only when
+   using other prepared exports.
 
 3. Open the returned `powerbi/.local/NYC311.pbip` in Power BI Desktop. If Desktop
    requests enabling PBIP/TMDL/PBIR support, use its supported settings and reopen.
@@ -108,6 +112,14 @@ project using the steps below.
    Put verified exports in the release evidence folder and record their filenames.
 6. Keep any PBIX under an ignored local folder until it has been checked for the
    intended public fields and published as a deliberate release artifact.
+
+If refresh reports **"CSV mode requires an absolute local Windows drive path"**,
+check `pExportRoot` in Power Query's **Manage Parameters**. A value beginning
+`SET_ABSOLUTE` means the unconfigured source project is open. Run setup and open
+the generated `.local` project, or set the parameter to your clone's full
+`data/demo_exports` path. Do not append `dsny_20261118`; the query does that.
+Keep `pMode=CSV` and `pReleaseId=dsny_20261118` for the bundled capture. Close the
+working copy before rerunning setup, because it replaces that copy's source files.
 
 The source files are editable; they are not a cached report. Opening an unrefreshed
 PBIP does not prove that the measures or visuals work. A cached PBIX must be saved
@@ -141,8 +153,8 @@ directory without changing the live files:
 ## BigQuery Import and security
 
 Prepare a separate working copy using `-Mode BigQuery`, `-SourceProject`,
-`-BillingProject`, and `-Dataset nyc311_reporting`. The export root parameter is
-unused in BigQuery mode but remains a required local preparation argument.
+`-BillingProject`, and `-Dataset nyc311_reporting`. The BigQuery connector does not use the export root; local preparation
+defaults it to the bundled exports folder.
 
 In Power Query, the shared `fnReadReporting` function navigates the native
 `GoogleBigQuery.Database` connector in Import mode. It uses explicit billing

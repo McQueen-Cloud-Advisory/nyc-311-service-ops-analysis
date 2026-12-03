@@ -1,6 +1,7 @@
 # Power BI report source
 
-Open `NYC311.pbip` in Power BI Desktop after preparing local parameters. The project
+Open the prepared `.local/NYC311.pbip` in Power BI Desktop after running the setup
+command below from the repository root. The project
 contains two native Power BI pages, a TMDL semantic model, explicit DAX measures,
 and native BigQuery Import plus CSV reviewer modes.
 
@@ -22,8 +23,12 @@ redesigned native working copy has not yet been refreshed and verified. See
 [connection and verification evidence](../docs/powerbi.md).
 
 ```powershell
-.\powerbi\Prepare-LocalReport.ps1 -ExportRoot .\data\demo_exports -ReleaseId dsny_20261118
+.\powerbi\Prepare-LocalReport.ps1
 ```
+
+The setup script defaults to this clone's `data/demo_exports` folder and the
+`dsny_20261118` release. Optional `-ExportRoot` and `-ReleaseId` arguments select
+other prepared exports. Refresh reloads the included capture, not current NYC data.
 
 Open the returned `powerbi/.local/NYC311.pbip`, then refresh. The `.local` copy keeps
 machine paths and local credentials out of version control. The source project
